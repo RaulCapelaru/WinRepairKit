@@ -68,3 +68,6 @@ WinRepairKit is free. If it saved you time, you can [support it on Ko-fi](https:
 
 ## License
 MIT, see [LICENSE](LICENSE).
+
+
+Built together with [Claude](https://claude.ai).
