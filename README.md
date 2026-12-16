@@ -1,38 +1,68 @@
-# Reparare Windows - Doar DISM + SFC (2025)
+<p align="center"><img src="assets/icon.png" width="96" alt="WinRepairKit icon"></p>
 
-![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-blue)
-![Versiune](https://img.shields.io/badge/Versiune-2025-success)
+# WinRepairKit
 
-Cea mai simplă și eficientă metodă oficială Microsoft de reparare Windows 10 și 11.
+English | [Română](README.ro.md)
 
-### Ce face acest fișier?
-1. **DISM** – repară imaginea de sistem (sursa originală Windows)
-2. **SFC /scannow** – înlocuiește toate fișierele de sistem corupte
+Free, open-source repair toolkit for **Windows 10 / 11**, written in Rust. One small `.exe`, no installer, no telemetry.
 
-Ordinea este corectă și obligatorie: DISM prima dată → apoi SFC.
+<p align="center"><img src="assets/screenshot.png" alt="WinRepairKit screenshot" width="820"></p>
 
-### Compatibilitate
-- Windows 11 24H2 și 25H2 (testat noiembrie 2025)
-- Windows 10 toate versiunile
-- Funcționează 100% fără programe suplimentare
+## Features
+- **Quick scan**: DISM CheckHealth and ScanHealth, changes nothing
+- **Full repair**: DISM RestoreHealth, then SFC /scannow
+- **Repair + cleanup**: adds component store cleanup and a read-only disk check
+- **Windows Update reset**: stops update services, renames `SoftwareDistribution` and `catroot2`, restarts services
+- **Network reset**: flush DNS, Winsock reset, IP stack reset
+- Live console and real progress bar, restore point before repairs, logs saved to `Desktop\WinRepairKit_Logs`
+- English and Romanian, auto-detected (switch in the sidebar)
 
-### Cum se folosește
-1. Descarcă fișierul de mai jos
-2. Click dreapta → **Run as administrator**
-3. Așteaptă (poate dura 10-40 minute)
-4. Repornește calculatorul la final
+## Download
+Get `WinRepairKit.exe` from the [latest release](../../releases/latest). The exe asks for Administrator rights when it starts.
 
-### Descărcare directă
-[**↓ CLICK AICI PENTRU DESCĂRCARE**](/ReparaWindows.bat)
+Windows SmartScreen may warn about an unsigned app: click **More info**, then **Run anyway**. You can verify the download against `SHA256SUMS.txt` from the release:
 
-## Capturi de ecran
-https://github.com/RaulCapelaru/Reparare-Windows-2025/blob/main/app.jpg
+```
+certutil -hashfile WinRepairKit.exe SHA256
+```
 
-### De ce funcționează?
-- Este metoda oficială recomandată de Microsoft
-- Nu instalează nimic suplimentar
-- Nu conține viruși (poți verifica pe VirusTotal)
+## Command line
+`WinRepairKit-cli.exe` has the same actions in a console menu, and can run unattended:
 
-Dacă ți-a fost de folos, lasă un ⭐ Star și spune și altora!
+```
+WinRepairKit-cli.exe --quick | --full | --full-plus | --wu | --net   [--lang ro]
+```
 
-Creat cu ❤️ pentru comunitatea românească
+## What it runs
+Only built-in Windows tools, and nothing is installed:
+
+| Action | Commands |
+| --- | --- |
+| Quick scan | `DISM /Online /Cleanup-Image /CheckHealth`, `/ScanHealth` |
+| Full repair | `DISM /Online /Cleanup-Image /RestoreHealth`, `sfc /scannow` |
+| Repair + cleanup | the above, `DISM /StartComponentCleanup`, `chkdsk /scan` |
+| Windows Update reset | `net stop/start wuauserv, cryptSvc, bits, msiserver`, rename two cache folders |
+| Network reset | `ipconfig /flushdns`, `netsh winsock reset`, `netsh int ip reset` |
+
+## Build from source
+Requires [Rust](https://rustup.rs). On Windows, the Windows SDK is needed only to embed the exe icon.
+
+```
+cargo build --release
+```
+
+- GUI: `target\release\winrepairkit.exe`
+- CLI: `target\release\winrepairkit-cli.exe`
+
+## Troubleshooting
+- **DISM error 0x800f081f**: source files not found. Connect to the internet, or mount a Windows ISO and run
+  `DISM /Online /Cleanup-Image /RestoreHealth /Source:WIM:D:\sources\install.wim:1 /LimitAccess`
+- **SFC "could not fix some files"**: run Full repair again, then read `SFC_details_*.txt` in the log folder
+- **Progress looks stuck at 20% or 62%**: normal for DISM, wait
+- **Restore point skipped**: Windows allows one per 24 hours, the repair continues anyway
+
+## Support
+WinRepairKit is free. If it saved you time, you can [support it on Ko-fi](https://ko-fi.com/raulcapelaru).
+
+## License
+MIT, see [LICENSE](LICENSE).
