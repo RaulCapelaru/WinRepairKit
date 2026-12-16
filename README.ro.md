@@ -4,6 +4,8 @@
 
 [English](README.md) | Română
 
+[![Descărcări](https://img.shields.io/github/downloads/RaulCapelaru/WinRepairKit/total?style=for-the-badge&label=Desc%C4%83rc%C4%83ri&color=34d399)](../../releases/latest) [![Versiune](https://img.shields.io/github/v/release/RaulCapelaru/WinRepairKit?style=for-the-badge&label=Versiune&color=2dd4bf)](../../releases/latest) [![Stele](https://img.shields.io/github/stars/RaulCapelaru/WinRepairKit?style=for-the-badge&label=Stele&color=f59e0b)](../../stargazers) [![Licență](https://img.shields.io/github/license/RaulCapelaru/WinRepairKit?style=for-the-badge&label=Licen%C8%9B%C4%83&color=8aa097)](LICENSE) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Sus%C8%9Bine-ff5e5b?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/raulcapelaru)
+
 Trusă de reparare gratuită și open-source pentru **Windows 10 / 11**, scrisă în Rust. Un singur `.exe` mic, fără instalare, fără telemetrie.
 
 <p align="center"><img src="assets/screenshot.png" alt="Captură de ecran WinRepairKit" width="820"></p>
