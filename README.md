@@ -4,6 +4,8 @@
 
 English | [Română](README.ro.md)
 
+[![Downloads](https://img.shields.io/github/downloads/RaulCapelaru/WinRepairKit/total?style=for-the-badge&label=Downloads&color=34d399)](../../releases/latest) [![Release](https://img.shields.io/github/v/release/RaulCapelaru/WinRepairKit?style=for-the-badge&color=2dd4bf)](../../releases/latest) [![Stars](https://img.shields.io/github/stars/RaulCapelaru/WinRepairKit?style=for-the-badge&color=f59e0b)](../../stargazers) [![License](https://img.shields.io/github/license/RaulCapelaru/WinRepairKit?style=for-the-badge&color=8aa097)](LICENSE) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-ff5e5b?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/raulcapelaru)
+
 Free, open-source repair toolkit for **Windows 10 / 11**, written in Rust. One small `.exe`, no installer, no telemetry.
 
 <p align="center"><img src="assets/screenshot.png" alt="WinRepairKit screenshot" width="820"></p>
